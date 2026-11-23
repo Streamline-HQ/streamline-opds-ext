@@ -98,6 +98,7 @@
               deadnix
               config.treefmt.build.wrapper
               jq
+              git-cliff
             ];
           };
         };

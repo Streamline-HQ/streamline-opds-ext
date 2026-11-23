@@ -57,7 +57,7 @@ extension, in a scratch directory and on a free port, and drives
 - **Tests**: Ginkgo + Gomega, a `Label("e2e")` on every `Describe`. Each spec
   uses its own accounts and cleans up after itself.
 - **Comments**: only where the code cannot explain itself.
-- **Releases**: the `Version` in `main.go` must equal the tag; see
+- **Releases**: `task release VERSION=X.Y.Z`; see
   [Releasing](README.md#releasing).
 
 ## AI-assisted contributions

@@ -224,17 +224,16 @@ The guest imports nothing but the SDK. The end-to-end suite is its own Go module
 
 ## Releasing
 
-1. Bump `Version` in [`main.go`](main.go).
-2. Merge to `main`.
-3. Push a tag `vX.Y.Z` that equals that version.
+`task release VERSION=X.Y.Z` sets `version` in [`main.go`](main.go), regenerates `CHANGELOG.md` with git-cliff, commits both on top of `origin/main`, then tags `vX.Y.Z` and pushes `main` and the tag. Run `task release:changelog` and `task release:tag` apart to read the changelog before the tag goes out.
 
 The [release workflow](.github/workflows/release.yaml) then:
 
-1. checks that the tag matches `Version`;
-2. builds `opds.wasm` with `-trimpath`;
-3. writes `opds.wasm.sha256`;
-4. publishes a GitHub release with both files attached and a ready-to-paste config entry in its notes;
-5. downloads the published file and checks it against that checksum.
+1. turns the version's `CHANGELOG.md` section into release notes (Claude rewrites them, signed in through the org's workload identity federation; if that fails the section ships as is);
+2. checks that the tag matches `version`;
+3. builds `opds.wasm` with `-trimpath`;
+4. writes `opds.wasm.sha256`;
+5. publishes a GitHub release with both files attached and a ready-to-paste config entry in its notes;
+6. downloads the published file and checks it against that checksum.
 
 Versions follow [Semantic Versioning](https://semver.org). A new major version means a new Streamline extension contract or a breaking change for readers (see [Compatibility](#compatibility)).
 

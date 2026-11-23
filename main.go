@@ -11,13 +11,15 @@ import (
 	"github.com/datahearth/streamline/extensions/sdk"
 )
 
+const version = "2.0.0"
+
 func main() {}
 
 //go:wasmexport manifest
 func manifest() int32 {
 	return sdk.WriteManifest(sdk.Manifest{
 		Name:          "opds",
-		Version:       "2.0.0",
+		Version:       version,
 		StreamlineAPI: sdk.APIVersion,
 		Mounts:        []sdk.Mount{{Prefix: "/", Auth: "self"}},
 		Views: []string{

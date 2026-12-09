@@ -1,6 +1,6 @@
 module github.com/streamline-hq/streamline-opds-ext/e2e
 
-go 1.27.3
+go 1.27.5
 
 require (
 	github.com/onsi/ginkgo/v2 v2.34.0
